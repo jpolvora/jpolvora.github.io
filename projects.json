@@ -1,24 +1,62 @@
 {
-  "updatedAt": "2026-08-26T22:17:13.780Z",
+  "updatedAt": "2026-12-11T22:24:09.279Z",
   "stats": {
-    "totalRepos": 40,
+    "totalRepos": 45,
     "totalStars": 7,
     "languages": {
-      "JavaScript": 27.8,
-      "C#": 27.8,
-      "TypeScript": 25,
-      "PowerShell": 2.8,
-      "Java": 5.6,
-      "PHP": 11.1
+      "JavaScript": 36.6,
+      "C#": 24.4,
+      "Python": 2.4,
+      "TypeScript": 19.5,
+      "PowerShell": 2.4,
+      "Java": 4.9,
+      "PHP": 9.8
     }
   },
   "pinnedProjects": [
+    {
+      "name": "orchestrator",
+      "description": "Homelab orchestrator: spec-driven parallel agent coordination (orchestrator + workers).",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/orchestrator",
+      "homepageUrl": null,
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "multi-agent",
+        "spec-driven",
+        "homelab",
+        "orchestration"
+      ],
+      "highlighted": true,
+      "label": "Homelab Orchestration"
+    },
+    {
+      "name": "spec-driven-workflow",
+      "description": "Spec-driven delivery framework for AI coding agents: spec, plan, implement with evidence, scored verification, code review, PR. 15 skills, 8-step pipeline, zero runtime dependencies, Node 22.",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/spec-driven-workflow",
+      "homepageUrl": "https://jpolvora.github.io/spec-driven-workflow/",
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "azure-devops",
+        "coding-agents",
+        "github",
+        "nodejs",
+        "spec-driven-development",
+        "workflow-automation"
+      ],
+      "highlighted": true,
+      "label": "Spec-Driven Framework"
+    },
     {
       "name": "spec-memo",
       "description": "Curated working memory for coding agents, stored outside the product git repository.",
       "stargazerCount": 0,
       "url": "https://github.com/jpolvora/spec-memo",
-      "homepageUrl": "https://github.com/jpolvora/spec-memo",
+      "homepageUrl": null,
       "primaryLanguage": "TypeScript",
       "topics": [
         "agentic-ai",
@@ -27,7 +65,24 @@
         "mcp",
         "typescript"
       ],
-      "highlighted": true
+      "highlighted": true,
+      "label": "Agent Memory / MCP"
+    },
+    {
+      "name": "agentic-code-reviewers",
+      "description": "Multi-agent collaborative code review system analyzing code quality, security, and architectural patterns.",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/agentic-code-reviewers",
+      "homepageUrl": null,
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "code-review",
+        "multi-agent",
+        "javascript"
+      ],
+      "highlighted": true,
+      "label": "Multi-Agent Code Review"
     },
     {
       "name": "workflow-skills",
@@ -43,64 +98,8 @@
         "skills-catalog",
         "npx"
       ],
-      "highlighted": true
-    },
-    {
-      "name": "agentic-code-reviewers",
-      "description": "Multi-agent collaborative code review system analyzing code quality, security, and architectural patterns.",
-      "stargazerCount": 0,
-      "url": "https://github.com/jpolvora/agentic-code-reviewers",
-      "homepageUrl": null,
-      "primaryLanguage": "TypeScript",
-      "topics": [
-        "agentic-ai",
-        "code-review",
-        "multi-agent",
-        "typescript"
-      ],
-      "highlighted": true
-    },
-    {
-      "name": "cursor-reviewer",
-      "description": "Agentic pipeline code reviewer using Cursor SDK for automated PR analysis and deep technical feedback.",
-      "stargazerCount": 0,
-      "url": "https://github.com/jpolvora/cursor-reviewer",
-      "homepageUrl": null,
-      "primaryLanguage": "TypeScript",
-      "topics": [
-        "cursor-sdk",
-        "agentic-pipeline",
-        "code-review",
-        "typescript"
-      ]
-    },
-    {
-      "name": "cursor-profile-manager",
-      "description": "Multi-profile Cursor user-data-dir desktop manager with PowerShell and WinForms UI.",
-      "stargazerCount": 0,
-      "url": "https://github.com/jpolvora/cursor-profile-manager",
-      "homepageUrl": null,
-      "primaryLanguage": "PowerShell",
-      "topics": [
-        "cursor",
-        "powershell",
-        "winforms",
-        "developer-tooling"
-      ]
-    },
-    {
-      "name": "cursor-server",
-      "description": "API server for delegating Cursor agent tasks against local repository workspaces.",
-      "stargazerCount": 0,
-      "url": "https://github.com/jpolvora/cursor-server",
-      "homepageUrl": null,
-      "primaryLanguage": "TypeScript",
-      "topics": [
-        "cursor",
-        "agent-api",
-        "automation",
-        "developer-tools"
-      ]
+      "highlighted": true,
+      "label": "Spec-Driven Pipeline"
     }
   ],
   "projects": [
@@ -172,11 +171,90 @@
       "topics": []
     },
     {
+      "name": "spec-driven-workflow",
+      "description": "Spec-driven delivery framework for AI coding agents: spec, plan, implement with evidence, scored verification, code review, PR. 15 skills, 8-step pipeline, zero runtime dependencies, Node 22.",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/spec-driven-workflow",
+      "homepageUrl": "https://jpolvora.github.io/spec-driven-workflow/",
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "azure-devops",
+        "coding-agents",
+        "github",
+        "nodejs",
+        "spec-driven-development",
+        "workflow-automation"
+      ],
+      "highlighted": true,
+      "label": "Spec-Driven Framework"
+    },
+    {
+      "name": "orchestrator",
+      "description": "Homelab orchestrator: spec-driven parallel agent coordination (orchestrator + workers).",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/orchestrator",
+      "homepageUrl": null,
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "multi-agent",
+        "spec-driven",
+        "homelab",
+        "orchestration"
+      ],
+      "highlighted": true,
+      "label": "Homelab Orchestration"
+    },
+    {
+      "name": "agentic-code-reviewers",
+      "description": "Multi-agent collaborative code review system analyzing code quality, security, and architectural patterns.",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/agentic-code-reviewers",
+      "homepageUrl": null,
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "agentic-ai",
+        "code-review",
+        "multi-agent",
+        "javascript"
+      ],
+      "highlighted": true,
+      "label": "Multi-Agent Code Review"
+    },
+    {
+      "name": "spec-memo-hermes",
+      "description": "Hermes memory provider backed by the spec-memo vault",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/spec-memo-hermes",
+      "homepageUrl": null,
+      "primaryLanguage": "Python",
+      "topics": []
+    },
+    {
+      "name": "opencode-delegate",
+      "description": "Hermes Agent plugin: dispatch one delegated task to a running OpenCode server, stream reasoning and tools, and keep a durable result.json.",
+      "stargazerCount": 0,
+      "url": "https://github.com/jpolvora/opencode-delegate",
+      "homepageUrl": "https://jpolvora.github.io/opencode-delegate/",
+      "primaryLanguage": "JavaScript",
+      "topics": [
+        "ai-agents",
+        "background-jobs",
+        "delegation",
+        "hermes-agent",
+        "hermes-plugin",
+        "opencode",
+        "opencode-client"
+      ]
+    },
+    {
       "name": "spec-memo",
       "description": "Curated working memory for coding agents, stored outside the product git repository.",
       "stargazerCount": 0,
       "url": "https://github.com/jpolvora/spec-memo",
-      "homepageUrl": "https://github.com/jpolvora/spec-memo",
+      "homepageUrl": null,
       "primaryLanguage": "TypeScript",
       "topics": [
         "agentic-ai",
@@ -185,22 +263,17 @@
         "mcp",
         "typescript"
       ],
-      "highlighted": true
+      "highlighted": true,
+      "label": "Agent Memory / MCP"
     },
     {
-      "name": "agentic-code-reviewers",
-      "description": "Multi-agent collaborative code review system analyzing code quality, security, and architectural patterns.",
+      "name": "deepseek-harness-git-explorer-plugin",
+      "description": "Git (Source Control) sidebar panel plugin for the DeepSeek Harness Web GUI: staging, commits, diffs, history and branches.",
       "stargazerCount": 0,
-      "url": "https://github.com/jpolvora/agentic-code-reviewers",
+      "url": "https://github.com/jpolvora/deepseek-harness-git-explorer-plugin",
       "homepageUrl": null,
-      "primaryLanguage": "TypeScript",
-      "topics": [
-        "agentic-ai",
-        "code-review",
-        "multi-agent",
-        "typescript"
-      ],
-      "highlighted": true
+      "primaryLanguage": "JavaScript",
+      "topics": []
     },
     {
       "name": "ERP.Fiscal",

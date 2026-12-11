@@ -1,5 +1,5 @@
 # Histórico de Features - Jone Polvora Portfolio
-<!-- last-updated: 2026-08-29 -->
+<!-- last-updated: 2026-12-11 -->
 
 Este documento lista e descreve todas as funcionalidades, otimizações e integrações adicionadas ao portfólio profissional de Jone Pólvora.
 
@@ -26,7 +26,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Botão Flutuante Voltar ao Topo**: Botão dinâmico na extremidade inferior direita que surge após rolar 350px de página e retorna o usuário ao cabeçalho suavemente no clique.
 
 ### 3. Showcase Dinâmico de Projetos & Catálogo Colapsável
-- **Vitrine Open Source Curada (`#focus`)**: Destaque para projetos estratégicos (`spec-memo`, `workflow-skills`, `agentic-code-reviewers`, `cursor-reviewer`, `cursor-server`, `ERP.Fiscal`, `dotenvy`, `FeatureManagement.Plus`) com chips temáticos de arquitetura (*Agent Memory / MCP*, *Spec-Driven Pipeline*, *Multi-Agent*, *Packagist 297+*).
+- **Vitrine Open Source Curada (`#focus`)**: Espelha os repositórios fixados no perfil do GitHub, na ordem dos pins (excluindo o próprio `jpolvora.github.io`), renderizados dinamicamente por `app.js` a partir de `pinnedProjects` em `projects.json`, com fallback estático idêntico no HTML. Chips temáticos por projeto (*Homelab Orchestration*, *Spec-Driven Framework*, *Agent Memory / MCP*, *Multi-Agent Code Review*, *Spec-Driven Pipeline*).
 - **Catálogo de Repositórios Colapsável (`#work`)**: Exibição inicial dos primeiros 12 repositórios públicos com botão expansor *"Ver todos os repositórios"* para manter a página scannable sem sobrecarregar a rolagem.
 - **Busca em Tempo Real**: Filtro de pesquisa de texto instantâneo que varre títulos, descrições e tópicos dos repositórios.
 - **Facetas de Filtro com Contadores**: Botões de tecnologia com contadores em tempo real gerados dinamicamente (`Todos 44`, `JavaScript 12`, `C# 10`, etc.).
@@ -48,16 +48,16 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Sitemap & Robots.txt**: Arquivos `sitemap.xml` para indexação completa e `robots.txt` orientando mecanismos de busca.
 
 ### 7. Infraestrutura de Atualização Automatizada
-- **Cache-Busting v3.0**: Parâmetros de versão (`?v=3.0`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
+- **Cache-Busting v3.1**: Parâmetros de versão (`?v=3.1` em `app.js`/`i18n.js`/`translations.json`, `?v=3.0` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
 - **Deploy GitHub Pages**: Publicação automática a partir da branch `main` com arquivo `.nojekyll`.
-- **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF.
+- **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF. A busca de pins (`fetchPinnedRepos`) usa aspas simples na query GraphQL para o shell não expandir `$login` — com aspas duplas a query falhava, retornava lista vazia e era mascarada por uma lista fixa de projetos; os pins agora vêm reais do perfil, na ordem exibida.
 - **Gerador de PDF Automatizado (`scripts/generate-pdf.js`)**: Script que utiliza Chrome/Edge headless para gerar `curriculo-jone-polvora.pdf` em alta resolução diretamente do HTML (`npm run generate-pdf`).
 
 ### 8. Internacionalização (i18n)
 - **Três idiomas completos**: Português (pt-BR, padrão), Inglês (en) e Espanhol (es).
 - **Seletor de idioma integrado na navbar**: Botões PT / EN / ES no canto superior direito, com estado ativo destacado.
 - **Detecção automática**: Prioriza preferência salva (`localStorage`), depois idiomas do navegador (`navigator.languages`), com fallback para pt.
-- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.0`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
+- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.1`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
 - **HTML estático & Conteúdo dinâmico**: Atributos `data-i18n="chave"` em todas as seções (Serviços, Trajetória, Stack, Contato, etc.) e re-renderização client-side no `app.js`.
 
 ### 9. Página Dedicada de Currículo (`curriculo.html`)

@@ -70,6 +70,7 @@ if (document.readyState === 'loading') {
 
 window.addEventListener('i18n:changed', () => {
   renderStats();
+  renderPinnedProjects();
   renderFacets();
   renderProjects();
   updateRepoMoreButton();
@@ -161,6 +162,7 @@ async function fetchProjectsData() {
     state.updatedAt = data.updatedAt;
 
     renderStats();
+    renderPinnedProjects();
     renderFacets();
     renderProjects();
     updateRepoMoreButton();
@@ -222,6 +224,88 @@ function renderStats() {
       languagesLegend.appendChild(legendItem);
     });
   }
+}
+
+// ─── Render Pinned Projects (GitHub profile pins) ──────────────
+// Mirrors the projects pinned on the GitHub profile (projects.json ->
+// pinnedProjects, in pin order). Keeps the static fallback cards in
+// index.html when no pinned data is available.
+function renderPinnedProjects() {
+  if (!currentFocusGrid || !state.pinnedProjects || state.pinnedProjects.length === 0) return;
+
+  const arrowSvg = '<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>';
+  const starSvg = '<svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"/></svg>';
+
+  currentFocusGrid.innerHTML = '';
+
+  state.pinnedProjects.forEach(project => {
+    const card = document.createElement('article');
+    card.className = 'card feat';
+
+    const top = document.createElement('div');
+    top.className = 'feat-top';
+
+    if (project.label) {
+      const labelChip = document.createElement('span');
+      labelChip.className = 'chip chip-accent';
+      labelChip.textContent = project.label;
+      top.appendChild(labelChip);
+    }
+
+    const lang = project.primaryLanguage || 'Other';
+    const langChip = document.createElement('span');
+    langChip.className = 'chip';
+    const dot = document.createElement('i');
+    dot.className = `dot mix-${lang.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+    langChip.appendChild(dot);
+    langChip.appendChild(document.createTextNode(lang));
+    top.appendChild(langChip);
+    card.appendChild(top);
+
+    const heading = document.createElement('h3');
+    const titleLink = document.createElement('a');
+    titleLink.href = project.url;
+    titleLink.target = '_blank';
+    titleLink.rel = 'noopener noreferrer';
+    titleLink.textContent = project.name;
+    heading.appendChild(titleLink);
+    card.appendChild(heading);
+
+    const desc = document.createElement('p');
+    desc.textContent = project.description || translate('projects.noDesc');
+    card.appendChild(desc);
+
+    const foot = document.createElement('div');
+    foot.className = 'feat-foot';
+
+    const githubLink = document.createElement('a');
+    githubLink.className = 'link-out';
+    githubLink.href = project.url;
+    githubLink.target = '_blank';
+    githubLink.rel = 'noopener noreferrer';
+    githubLink.innerHTML = `GitHub ${arrowSvg}`;
+    foot.appendChild(githubLink);
+
+    if (project.homepageUrl && !project.homepageUrl.includes('github.com')) {
+      const demoLink = document.createElement('a');
+      demoLink.className = 'link-out';
+      demoLink.href = project.homepageUrl;
+      demoLink.target = '_blank';
+      demoLink.rel = 'noopener noreferrer';
+      demoLink.innerHTML = `Demo ${arrowSvg}`;
+      foot.appendChild(demoLink);
+    }
+
+    if (project.stargazerCount > 0) {
+      const stars = document.createElement('span');
+      stars.className = 'feat-date';
+      stars.innerHTML = `${starSvg} ${project.stargazerCount}`;
+      foot.appendChild(stars);
+    }
+
+    card.appendChild(foot);
+    currentFocusGrid.appendChild(card);
+  });
 }
 
 // ─── Render Facets (Filters) ───────────────────────────────────

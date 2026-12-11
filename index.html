@@ -387,11 +387,44 @@
             <span data-i18n="focus.kicker">Open source</span>
           </p>
           <h2 data-i18n="focus.title">Projetos em destaque</h2>
-          <p class="sec-sub" data-i18n="focus.subtitle">Ferramentas que eu construo e mantenho, a maioria voltada a orquestração de agentes e engenharia assistida por IA.</p>
+          <p class="sec-sub" data-i18n="focus.subtitle">Os mesmos projetos fixados no meu perfil do GitHub — ferramentas que construo e mantenho, voltadas a orquestração de agentes e engenharia assistida por IA.</p>
         </header>
 
         <div class="grid grid-3 feat-grid" id="current-focus-grid">
-          <!-- Populated dynamically / fallback cards -->
+          <!-- Fallback (pre-JS): mirrors pinnedProjects in projects.json — the repos pinned on the GitHub profile, in pin order, excluding this portfolio repo itself. app.js re-renders this grid from projects.json. -->
+          <article class="card feat">
+            <div class="feat-top">
+              <span class="chip chip-accent">Homelab Orchestration</span>
+              <span class="chip"><i class="dot mix-javascript"></i>JavaScript</span>
+            </div>
+            <h3><a href="https://github.com/jpolvora/orchestrator" target="_blank" rel="noopener noreferrer">orchestrator</a></h3>
+            <p>Orquestrador homelab: coordenação paralela de agentes guiada por especificação (orchestrator + workers).</p>
+            <div class="feat-foot">
+              <a class="link-out" href="https://github.com/jpolvora/orchestrator" target="_blank" rel="noopener noreferrer">
+                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              </a>
+              <span class="feat-date">2026</span>
+            </div>
+          </article>
+
+          <article class="card feat">
+            <div class="feat-top">
+              <span class="chip chip-accent">Spec-Driven Framework</span>
+              <span class="chip"><i class="dot mix-javascript"></i>JavaScript</span>
+            </div>
+            <h3><a href="https://github.com/jpolvora/spec-driven-workflow" target="_blank" rel="noopener noreferrer">spec-driven-workflow</a></h3>
+            <p>Framework de entrega spec-driven para agentes de codificação de IA: spec, plano, implementação com evidências, verificação pontuada, code review e PR. 15 skills, pipeline de 8 etapas, zero dependências de runtime, Node 22.</p>
+            <div class="feat-foot">
+              <a class="link-out" href="https://github.com/jpolvora/spec-driven-workflow" target="_blank" rel="noopener noreferrer">
+                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              </a>
+              <a class="link-out" href="https://jpolvora.github.io/spec-driven-workflow/" target="_blank" rel="noopener noreferrer">
+                Demo <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              </a>
+              <span class="feat-date">2026</span>
+            </div>
+          </article>
+
           <article class="card feat">
             <div class="feat-top">
               <span class="chip chip-accent">Agent Memory / MCP</span>
@@ -401,6 +434,21 @@
             <p>Memória de trabalho curada para agentes de codificação, guardada fora do repositório do produto. Suporte a MCP, CLI e isolamento seguro de contexto.</p>
             <div class="feat-foot">
               <a class="link-out" href="https://github.com/jpolvora/spec-memo" target="_blank" rel="noopener noreferrer">
+                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+              </a>
+              <span class="feat-date">2026</span>
+            </div>
+          </article>
+
+          <article class="card feat">
+            <div class="feat-top">
+              <span class="chip chip-accent">Multi-Agent Code Review</span>
+              <span class="chip"><i class="dot mix-javascript"></i>JavaScript</span>
+            </div>
+            <h3><a href="https://github.com/jpolvora/agentic-code-reviewers" target="_blank" rel="noopener noreferrer">agentic-code-reviewers</a></h3>
+            <p>Sistema multiagente de revisão de código: agentes especializados colaboram em qualidade, segurança e padrões de arquitetura.</p>
+            <div class="feat-foot">
+              <a class="link-out" href="https://github.com/jpolvora/agentic-code-reviewers" target="_blank" rel="noopener noreferrer">
                 GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
               </a>
               <span class="feat-date">2026</span>
@@ -420,96 +468,6 @@
               </a>
               <a class="link-out" href="https://jpolvora.github.io/workflow-skills" target="_blank" rel="noopener noreferrer">
                 Demo <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">2026</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">Multi-Agent</span>
-              <span class="chip"><i class="dot mix-typescript"></i>TypeScript</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/agentic-code-reviewers" target="_blank" rel="noopener noreferrer">agentic-code-reviewers</a></h3>
-            <p>Sistema multiagente de revisão de código: agentes especializados colaboram em qualidade, segurança e padrões de arquitetura.</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/agentic-code-reviewers" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">2026</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">Code Review</span>
-              <span class="chip"><i class="dot mix-typescript"></i>TypeScript</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/cursor-reviewer" target="_blank" rel="noopener noreferrer">cursor-reviewer</a></h3>
-            <p>Pipeline agêntico de revisão usando o Cursor SDK: analisa Pull Requests e devolve feedback técnico detalhado de forma automática.</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/cursor-reviewer" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">2026</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">Agentic Infra</span>
-              <span class="chip"><i class="dot mix-typescript"></i>TypeScript</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/cursor-server" target="_blank" rel="noopener noreferrer">cursor-server</a></h3>
-            <p>Servidor de API para delegar tarefas de agentes Cursor contra workspaces locais: infraestrutura de orquestração para desenvolvimento com IA.</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/cursor-server" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">2026</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">.NET / ABP</span>
-              <span class="chip"><i class="dot mix-c"></i>C#</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/ERP.Fiscal" target="_blank" rel="noopener noreferrer">ERP.Fiscal</a></h3>
-            <p>Módulo C# / .NET / ABP para emissão de nota fiscal com suporte a múltiplos provedores (PlugNotas).</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/ERP.Fiscal" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">2026</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">Packagist 297+</span>
-              <span class="chip"><i class="dot mix-php"></i>PHP</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/dotenvy" target="_blank" rel="noopener noreferrer">dotenvy</a></h3>
-            <p>Gerenciador de variáveis de ambiente para PHP com validação por exemplo (.env). Publicado no Packagist com mais de 297 instalações.</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/dotenvy" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-              </a>
-              <span class="feat-date">Packagist</span>
-            </div>
-          </article>
-
-          <article class="card feat">
-            <div class="feat-top">
-              <span class="chip chip-accent">Feature Flags</span>
-              <span class="chip"><i class="dot mix-c"></i>C#</span>
-            </div>
-            <h3><a href="https://github.com/jpolvora/Microsoft.FeatureManagement.Plus" target="_blank" rel="noopener noreferrer">FeatureManagement.Plus</a></h3>
-            <p>Extensões para a biblioteca Microsoft.FeatureManagement, incluindo Entity Framework como fonte de feature flags.</p>
-            <div class="feat-foot">
-              <a class="link-out" href="https://github.com/jpolvora/Microsoft.FeatureManagement.Plus" target="_blank" rel="noopener noreferrer">
-                GitHub <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
               </a>
               <span class="feat-date">2026</span>
             </div>
@@ -1099,7 +1057,7 @@
   </button>
 
   <!-- Frontend Logic & i18n scripts -->
-  <script src="i18n.js?v=3.0"></script>
-  <script src="app.js?v=3.0"></script>
+  <script src="i18n.js?v=3.1"></script>
+  <script src="app.js?v=3.1"></script>
 </body>
 </html>

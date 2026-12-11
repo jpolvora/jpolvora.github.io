@@ -37,20 +37,35 @@ const PROJECT_ENRICHMENTS = {
   'spec-memo': {
     description: 'Curated working memory for coding agents, stored outside the product git repository.',
     highlighted: true,
-    homepageUrl: 'https://github.com/jpolvora/spec-memo',
+    homepageUrl: null,
+    label: 'Agent Memory / MCP',
     topics: ['agentic-ai', 'ai-memory', 'coding-agents', 'mcp', 'typescript']
   },
   'workflow-skills': {
     description: 'Spec-driven delivery pipeline & portable agent skills catalog for coding assistants (npx github:jpolvora/workflow-skills).',
     highlighted: true,
     homepageUrl: 'https://jpolvora.github.io/workflow-skills',
+    label: 'Spec-Driven Pipeline',
     topics: ['agentic-workflow', 'spec-driven', 'ai-agents', 'skills-catalog', 'npx']
   },
   'agentic-code-reviewers': {
     description: 'Multi-agent collaborative code review system analyzing code quality, security, and architectural patterns.',
     highlighted: true,
     homepageUrl: null,
-    topics: ['agentic-ai', 'code-review', 'multi-agent', 'typescript']
+    label: 'Multi-Agent Code Review',
+    topics: ['agentic-ai', 'code-review', 'multi-agent', 'javascript']
+  },
+  'orchestrator': {
+    description: 'Homelab orchestrator: spec-driven parallel agent coordination (orchestrator + workers).',
+    highlighted: true,
+    homepageUrl: null,
+    label: 'Homelab Orchestration',
+    topics: ['agentic-ai', 'multi-agent', 'spec-driven', 'homelab', 'orchestration']
+  },
+  'spec-driven-workflow': {
+    description: 'Spec-driven delivery framework for AI coding agents: spec, plan, implement with evidence, scored verification, code review, PR. 15 skills, 8-step pipeline, zero runtime dependencies, Node 22.',
+    highlighted: true,
+    label: 'Spec-Driven Framework'
   },
   'cursor-reviewer': {
     description: 'Agentic pipeline code reviewer using Cursor SDK for automated PR analysis and deep technical feedback.',
@@ -93,6 +108,10 @@ function enrichRepo(repo, isPinned = false) {
 
   if (highlighted) {
     result.highlighted = true;
+  }
+
+  if (enrichment.label) {
+    result.label = enrichment.label;
   }
 
   return result;
@@ -149,7 +168,11 @@ async function fetchPinnedRepos() {
     }
   }`;
 
-  const cmd = `gh api graphql -f query="${query.replace(/\n/g, ' ')}" -F login="${USERNAME}"`;
+  // Single-quote the query: inside double quotes the shell would expand
+  // $login to empty and GitHub would reject the query. The GraphQL query
+  // contains no single quotes, so this is safe.
+  const flatQuery = query.replace(/\s+/g, ' ').trim();
+  const cmd = `gh api graphql -f query='${flatQuery}' -F login="${USERNAME}"`;
   console.log(`\n📌  Fetching pinned repositories…\n    ${cmd}`);
 
   let resultJson;
@@ -395,34 +418,9 @@ async function main() {
   const rawPinned      = await fetchPinnedRepos();
   let   pinnedProjects = rawPinned.filter(repo => repo.name.toLowerCase() !== PORTFOLIO_REPO.toLowerCase());
 
-  // Ensure all 6 key projects are present in pinned / active focus
-  const desiredPinnedNames = [
-    'spec-memo',
-    'workflow-skills',
-    'agentic-code-reviewers',
-    'cursor-reviewer',
-    'cursor-profile-manager',
-    'cursor-server'
-  ];
-
-  desiredPinnedNames.forEach(name => {
-    if (!pinnedProjects.some(p => p.name === name)) {
-      const match = projects.find(p => p.name === name) || repos.find(r => r.name === name);
-      if (match) {
-        pinnedProjects.push(match);
-      }
-    }
-  });
-
-  // Sort pinned projects to match the prioritized order
-  pinnedProjects.sort((a, b) => {
-    const idxA = desiredPinnedNames.indexOf(a.name);
-    const idxB = desiredPinnedNames.indexOf(b.name);
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-    if (idxA !== -1) return -1;
-    if (idxB !== -1) return 1;
-    return 0;
-  });
+  // Pinned projects come straight from the GitHub profile, in pin order.
+  // The portfolio repo itself is filtered out above: this site cannot
+  // meaningfully "feature" itself in the pinned-projects grid.
 
   writeProjectsJson(projects, stats, pinnedProjects);
   updateSitemap();
