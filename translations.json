@@ -1,5 +1,6 @@
 {
   "pt": {
+    "topbar.newVersion": "Confira a nova versão!",
     "brand.role": "AI & Product Engineering",
     "status.available": "Disponível",
     "status.availableConsulting": "Disponível para consultoria e projetos",
@@ -164,6 +165,7 @@
     "lang.selector": "Selecionar idioma"
   },
   "en": {
+    "topbar.newVersion": "Check it out — the new version!",
     "brand.role": "AI & Product Engineering",
     "status.available": "Available",
     "status.availableConsulting": "Available for consulting and projects",
@@ -328,6 +330,7 @@
     "lang.selector": "Select language"
   },
   "es": {
+    "topbar.newVersion": "¡Mira la nueva versión!",
     "brand.role": "AI & Product Engineering",
     "status.available": "Disponible",
     "status.availableConsulting": "Disponible para consultoría y proyectos",

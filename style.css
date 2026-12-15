@@ -281,6 +281,37 @@ button, input, select, textarea {
   gap: 0.75rem;
 }
 
+/* Top announcement bar (A/B: links to the new page2 version) */
+.topbar {
+  display: flex;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.18), rgba(168, 85, 247, 0.18), rgba(6, 182, 212, 0.15));
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: var(--transition-smooth);
+}
+
+.topbar a:hover {
+  color: var(--accent-light);
+}
+
+.topbar a svg {
+  transition: var(--transition-smooth);
+}
+
+.topbar a:hover svg {
+  transform: translateX(3px);
+}
+
 /* Language Switcher */
 .lang-switch {
   display: flex;
