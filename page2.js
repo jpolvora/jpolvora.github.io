@@ -184,9 +184,14 @@ async function fetchProjectsData() {
   } catch (error) {
     console.error('Erro ao carregar dados:', error);
     // Keep the pre-rendered fallback cards in #repoGrid: a failed refresh
-    // must never wipe the grid into an empty dead-end.
+    // must never wipe the grid into an empty dead-end, and must not raise
+    // an alarm banner while those fallback cards are already on screen.
     const repoError = document.getElementById('repoError');
-    if (repoError) repoError.hidden = false;
+    const hasFallbackCards = repoGrid && repoGrid.querySelector('.repo');
+    if (repoError && !hasFallbackCards) {
+      repoError.innerHTML = `<b>${escapeHtml(translate('work.loadError'))}</b>`;
+      repoError.hidden = false;
+    }
   }
 }
 
@@ -390,6 +395,24 @@ function filterAndRenderProjects() {
   updateRepoMoreButton();
 }
 
+// The empty state is populated on demand only: in the normal populated
+// state its DOM text stays empty (no stray "no projects" message next to
+// real cards, for sighted users and text scrapers alike).
+function setRepoEmptyVisible(visible) {
+  if (!repoEmpty) return;
+  if (!visible) {
+    repoEmpty.hidden = true;
+    repoEmpty.innerHTML = '';
+    return;
+  }
+  repoEmpty.innerHTML = `
+    <b>${escapeHtml(translate('work.noProjects'))}</b>
+    <span>${escapeHtml(translate('work.noProjectsHint'))}</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="repoClearFilters"><span>${escapeHtml(translate('work.clearFilters'))}</span></button>
+  `;
+  repoEmpty.hidden = false;
+}
+
 function renderProjects() {
   // Before projects.json arrives, keep the static fallback cards from
   // index.html visible and never flash the "no projects" empty state.
@@ -397,11 +420,11 @@ function renderProjects() {
 
   if (state.filteredProjects.length === 0) {
     repoGrid.innerHTML = '';
-    if (repoEmpty) repoEmpty.hidden = false;
+    setRepoEmptyVisible(true);
     return;
   }
 
-  if (repoEmpty) repoEmpty.hidden = true;
+  setRepoEmptyVisible(false);
   repoGrid.innerHTML = '';
 
   const isFiltering = state.searchQuery !== '' || state.activeFilter !== 'all';
@@ -467,10 +490,11 @@ function setupInquiryForm() {
     });
   });
 
-  // Empty-state recovery: reset search + facet filter.
-  const clearBtn = document.getElementById('repoClearFilters');
-  if (clearBtn) {
-    clearBtn.addEventListener('click', () => {
+  // Empty-state recovery — event delegation, because the clear button is
+  // re-created each time the empty state is populated.
+  if (repoEmpty) {
+    repoEmpty.addEventListener('click', (e) => {
+      if (!e.target.closest('#repoClearFilters')) return;
       state.searchQuery = '';
       state.activeFilter = 'all';
       if (searchInput) searchInput.value = '';

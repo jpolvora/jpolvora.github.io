@@ -730,15 +730,13 @@
           </article>
         </div>
 
-        <p class="empty" id="repoEmpty" hidden>
-          <b data-i18n="work.noProjects">Nenhum projeto encontrado</b>
-          <span data-i18n="work.noProjectsHint">Tente outro termo ou outra tecnologia.</span>
-          <button type="button" class="btn btn-ghost btn-sm" id="repoClearFilters"><span data-i18n="work.clearFilters">Limpar busca e filtros</span></button>
-        </p>
+        <!-- Empty/error states start empty in the DOM and are populated by
+             page2.js only when they actually occur (zero filtered results, or
+             a failed fetch with no fallback cards), so neither message text
+             exists in the populated state. -->
+        <p class="empty" id="repoEmpty" hidden></p>
 
-        <p class="empty" id="repoError" hidden>
-          <b data-i18n="work.loadError">Não foi possível atualizar a lista agora — mostrando os projetos em destaque abaixo. Veja tudo no GitHub.</b>
-        </p>
+        <p class="empty" id="repoError" hidden></p>
 
         <div class="work-more">
           <button type="button" class="btn btn-ghost" id="repoMore">
@@ -1305,7 +1303,7 @@
           <svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6 8.5 8.5M15.5 15.5l2.9 2.9M18.4 5.6 15.5 8.5M8.5 15.5l-2.9 2.9"/>
           </svg>
-          <span data-i18n="footer.githubSync">Dados do GitHub atualizados</span>: <span id="last-updated-date">-</span>
+          <span data-i18n="footer.githubSync">Dados do GitHub atualizados</span>: <span id="last-updated-date">11/12/2026</span>
         </p>
       </div>
     </div>
@@ -1320,6 +1318,6 @@
 
   <!-- Frontend Logic & i18n scripts -->
   <script src="i18n-page2.js?v=1.0"></script>
-  <script src="page2.js?v=1.0"></script>
+  <script src="page2.js?v=1.1"></script>
 </body>
 </html>
