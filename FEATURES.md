@@ -1,5 +1,5 @@
 # Histórico de Features - Jone Polvora Portfolio
-<!-- last-updated: 2026-12-11 -->
+<!-- last-updated: 2026-12-14 -->
 
 Este documento lista e descreve todas as funcionalidades, otimizações e integrações adicionadas ao portfólio profissional de Jone Pólvora.
 
@@ -48,7 +48,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Sitemap & Robots.txt**: Arquivos `sitemap.xml` para indexação completa e `robots.txt` orientando mecanismos de busca.
 
 ### 7. Infraestrutura de Atualização Automatizada
-- **Cache-Busting v3.1**: Parâmetros de versão (`?v=3.1` em `app.js`/`i18n.js`/`translations.json`, `?v=3.0` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
+- **Cache-Busting v3.2**: Parâmetros de versão (`?v=3.2` em `app.js`/`i18n.js`/`translations.json`, `?v=3.0` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
 - **Deploy GitHub Pages**: Publicação automática a partir da branch `main` com arquivo `.nojekyll`.
 - **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF. A busca de pins (`fetchPinnedRepos`) usa aspas simples na query GraphQL para o shell não expandir `$login` — com aspas duplas a query falhava, retornava lista vazia e era mascarada por uma lista fixa de projetos; os pins agora vêm reais do perfil, na ordem exibida.
 - **Gerador de PDF Automatizado (`scripts/generate-pdf.js`)**: Script que utiliza Chrome/Edge headless para gerar `curriculo-jone-polvora.pdf` em alta resolução diretamente do HTML (`npm run generate-pdf`).
@@ -57,7 +57,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Três idiomas completos**: Português (pt-BR, padrão), Inglês (en) e Espanhol (es).
 - **Seletor de idioma integrado na navbar**: Botões PT / EN / ES no canto superior direito, com estado ativo destacado.
 - **Detecção automática**: Prioriza preferência salva (`localStorage`), depois idiomas do navegador (`navigator.languages`), com fallback para pt.
-- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.1`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
+- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.2`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
 - **HTML estático & Conteúdo dinâmico**: Atributos `data-i18n="chave"` em todas as seções (Serviços, Trajetória, Stack, Contato, etc.) e re-renderização client-side no `app.js`.
 
 ### 9. Página Dedicada de Currículo (`curriculo.html`)
@@ -66,3 +66,12 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Suporte para Impressão e PDF**: Regras de CSS dedicadas (`@media print`) permitindo ao visitante ou recrutador imprimir ou exportar em PDF direto pelo navegador (`Ctrl+P`) com formatação limpa sobre fundo branco.
 - **Privacidade Sanitizada**: Exclusão estrita de dados sensíveis (sem CPF, sem telefone, sem endereços privados), mantendo apenas canais públicos autorizados.
 - **Multilíngue (i18n)**: Suporte completo para Português, Inglês e Espanhol na página dedicada.
+
+### 10. Página A/B de Teste (`page2.html`) — variante isolada com link no rodapé da página atual
+- **Isolamento da variante**: a home atual só ganhou o link de rodapé para a versão alternativa (`footer.altVersion` em pt/en/es) e o cache-busting `v=3.2`; todo o resto da experiência nova vive em assets próprios — `page2.html` + `page2.js` + `i18n-page2.js` + `translations-page2.json` (215 chaves × pt/en/es, assets `?v=1.0`) + CSS inline específico, com `noindex` enquanto estiver em teste.
+- **Hero orientado a resultado/ROI**: headline "transformando sistemas complexos em produtos confiáveis", pill dual (vagas Sênior/Arquitetura & sprints freelance), CTAs "Agendar chamada técnica" → cases → currículo; meta/OG/Twitter/JSON-LD atualizados apenas na variante.
+- **How I Help dual-track (`#services`)**: substitui os 4 pilares por 2 trilhas (times de produto — Sênior/Tech Lead/Arquiteto; fundadores/agências/negócios — freelance & consultoria), com foco em redução de retrabalho/risco.
+- **Cases (`#cases`)**: 3 cards Problema → Movimento → Resultado (engenharia agêntica spec-driven; microsserviços SaaS Azure/AKS; modernização de legado/pagamentos), sem métricas inventadas.
+- **Ofertas de escopo fechado (`#offers`)**: Auditoria de arquitetura/codebase, Sprint de feature/API/automação e Enablement de IA. Preço/prazo não inventados — fechados na chamada de escopo; CTAs pré-selecionam o tipo de demanda no formulário.
+- **Formulário de inquiry (`#contact`)**: nome, tipo de demanda, prazo/orçamento/objetivo e mensagem montam um `mailto:` pré-preenchido (sem backend no GitHub Pages); botões diretos de e-mail/LinkedIn/GitHub mantidos.
+- **Correção do estado vazio dos repositórios**: grid pré-renderizado com os 12 primeiros repos de `projects.json` (funciona sem JS), guardas `dataLoaded` em `page2.js` (nenhum render antes da carga), catch que preserva o fallback + aviso discreto, botão "Limpar busca e filtros", campos escapados contra HTML injetado e correção `[hidden]` (`.empty{display:flex}` sobrepunha o atributo `hidden` e exibia "Nenhum projeto encontrado" já no primeiro paint). Chaves ausentes `work.noProjects*`/`footer.location` corrigidas na variante.
