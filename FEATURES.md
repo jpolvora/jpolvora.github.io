@@ -1,5 +1,5 @@
 # Histórico de Features - Jone Polvora Portfolio
-<!-- last-updated: 2026-12-15 -->
+<!-- last-updated: 2026-12-24 -->
 
 Este documento lista e descreve todas as funcionalidades, otimizações e integrações adicionadas ao portfólio profissional de Jone Pólvora.
 
@@ -48,7 +48,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Sitemap & Robots.txt**: Arquivos `sitemap.xml` para indexação completa e `robots.txt` orientando mecanismos de busca.
 
 ### 7. Infraestrutura de Atualização Automatizada
-- **Cache-Busting v3.5**: Parâmetros de versão (`?v=3.5` em `i18n.js`/`translations.json` — novos textos do currículo; `?v=3.4` em `app.js`; `?v=3.1` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
+- **Cache-Busting v3.6**: Parâmetros de versão (`?v=3.6` em `i18n.js`/`translations.json` — novo posicionamento do currículo público; `?v=3.4` em `app.js`; `?v=3.1` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
 - **Deploy GitHub Pages**: Publicação automática a partir da branch `main` com arquivo `.nojekyll`.
 - **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF. A busca de pins (`fetchPinnedRepos`) usa aspas simples na query GraphQL para o shell não expandir `$login` — com aspas duplas a query falhava, retornava lista vazia e era mascarada por uma lista fixa de projetos; os pins agora vêm reais do perfil, na ordem exibida.
 - **Gerador de PDF Automatizado (`scripts/generate-pdf.js`)**: Script que utiliza Chrome/Edge headless para gerar `curriculo-jone-polvora.pdf` em alta resolução diretamente do HTML (`npm run generate-pdf`).
@@ -57,16 +57,18 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Três idiomas completos**: Português (pt-BR, padrão), Inglês (en) e Espanhol (es).
 - **Seletor de idioma integrado na navbar**: Botões PT / EN / ES no canto superior direito, com estado ativo destacado.
 - **Detecção automática**: Prioriza preferência salva (`localStorage`), depois idiomas do navegador (`navigator.languages`), com fallback para pt.
-- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.5`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
+- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.6`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
 - **HTML estático & Conteúdo dinâmico**: Atributos `data-i18n="chave"` em todas as seções (Serviços, Trajetória, Stack, Contato, etc.) e re-renderização client-side no `app.js`.
 
-### 9. Página Dedicada de Currículo (`curriculo.html`) — estilo LinkedIn, conciso
-- **Layout de perfil LinkedIn**: capa em gradiente + avatar sobreposto, nome, headline, localização/contatos, selo "Disponível para consultoria e projetos" e botões (`Falar sobre um projeto` → LinkedIn, Portfólio, e-mail), em cards `.li-card` (CSS inline isolado na página, `style.css` compartilhado intacto).
-- **Síntese do melhor do A/B**: headline orientada a resultado da page2 ("modernizo legados e levo IA spec-driven à produção") sobre a profundidade da home (Agentic Engineering, .NET/React, Azure); "Como posso ajudar" funde os 4 pilares (A) com o dual-track times × escopo fechado e os cases/ofertas (B) em 3 linhas.
-- **Conteúdo enxuto**: Sobre em 1 parágrafo acolhedor + faixa de métricas (20+ TI, 15+ software, 45 repos públicos, 3 idiomas); experiência em bullets curtos reusando as chaves `experience.*` já traduzidas; grade de 8 categorias de skills reduzida a uma fileira de chips "Principais competências"; projetos em destaque limitados aos 3 cases da page2 (`spec-driven-workflow`, `spec-memo`, `agentic-code-reviewers`) + link para os outros 42 repos; formação/certificações em lista compacta; contato fecha a página (sem seção separada de publicações — a linha de escrita entrou no card de contato).
-- **i18n completo pt/en/es**: todo o texto visível passa por `data-i18n` com chaves `cv.*`/`resume.*` novas nos três idiomas de `translations.json` (`?v=3.5`, com bump do script `i18n.js?v=3.5` na home); antes, só os títulos das seções eram traduzidos e o corpo ficava em pt-BR hardcoded. Correção do `<title>`/meta da página: `i18n.js` sobrescrevia os metadados com as chaves do portfólio (`meta.*`) — a página agora restaura título/descrição/OG do currículo (`resume.metaTitle`/`resume.metaDescription`) nos eventos `i18n:ready`/`i18n:changed`, e ganhou JSON-LD `Person`, Twitter Cards e inicialização de tema (`jp-theme`) iguais às demais páginas.
-- **Suporte para Impressão e PDF**: `@media print` dedicado (fundo branco, botões/nav ocultos, cards sem quebra interna) permitindo imprimir/exportar em PDF direto pelo navegador (`Ctrl+P`) — medida em teste headless: 3 páginas (carta/A4).
-- **Privacidade Sanitizada**: Exclusão estrita de dados sensíveis (sem CPF, sem telefone, sem endereços privados), mantendo apenas canais públicos autorizados.
+### 9. Página Dedicada de Currículo (`curriculo.html`) — versão pública/aberta estilo LinkedIn
+- **Layout de perfil LinkedIn**: capa em gradiente + avatar sobreposto, nome, posicionamento (`Senior Product Engineer | C#/.NET & React | Agentes de IA, Microsserviços e Azure | Remoto`), subtítulo orientado a entrega de ponta a ponta e engenharia agêntica verificável, localização/contatos, selo de disponibilidade (remoto sênior no Brasil + consultoria/projetos de escopo fechado) e botões de ação em cards `.li-card` (CSS inline isolado na página, `style.css` compartilhado intacto).
+- **Versão pública sem nomes de empresas ou clientes**: histórico estruturado por **Tipos de projeto e o que eu entrego** (Projetos AI-First do zero, Plataformas SaaS críticas de grande escala, Consultoria e produtos sob medida em paralelo, SaaS global multi-lojas, E-commerce/ingressos/pagamentos e Desenvolvimento web sob medida), sem mencionar empregadores, clientes ou o termo "legado", e sem `worksFor` no JSON-LD.
+- **Métricas reais e verificadas**: faixa de 5 números reais no bloco Sobre (`20+` anos em TI, `15+` anos construindo software, `3` projetos AI-First entregues do zero no prazo, `~30%` de redução de custos no Azure em plataforma SaaS e `112` repositórios públicos no GitHub).
+- **Competências e Open Source atualizados**: chips incluindo ABP Framework, .NET MAUI, API Gateway (YARP), Strangler Fig, orquestração de workflow com agentes de IA, gerenciamento de contexto, Human-in-the-Loop, checagens de segurança em pipeline, Branching Model e Spring Boot; vitrine Open Source com `spec-driven-workflow (sdw-skills)` em destaque como projeto principal (17 skills `sdw-*`, 8 etapas, zero dependências de runtime), `spec-memo`, `agentic-code-reviewers` e `workflow-skills` citado como antecessor.
+- **Formação, Certificações e CTA**: formação alinhada como "Superior incompleto" com certificações Azure (LinkedIn Learning) e Coodesh; CTA final com e-mail, LinkedIn, GitHub, Blog e menção a artigos sobre AI Engineering e Spec-Driven Development.
+- **i18n completo pt/en/es**: todo o texto visível usa chaves dedicadas `cv.*`/`resume.*` nos três idiomas de `translations.json` (`?v=3.6`), mantendo `index.html` intacto; o script inline restaura `<title>`, `description`, Open Graph e Twitter Cards do currículo nos eventos `i18n:ready`/`i18n:changed`.
+- **Suporte para Impressão e PDF**: `@media print` dedicado (fundo branco, botões/nav ocultos, cards sem quebra interna) permitindo imprimir/exportar em PDF direto pelo navegador (`Ctrl+P`).
+- **Privacidade Sanitizada**: Exclusão estrita de dados sensíveis (sem CPF, sem telefone, sem endereços privados e sem nomes de empresas/clientes), mantendo apenas canais públicos autorizados.
 
 ### 10. Página A/B de Teste (`page2.html`) — variante isolada com link no rodapé da página atual
 - **Isolamento da variante**: a home atual só ganhou o link de rodapé para a versão alternativa (`footer.altVersion` em pt/en/es), a barra superior central "Confira a nova versão!" (`topbar.newVersion` → `page2.html`, classes `.topbar` em `style.css`) e o cache-busting `v=3.4` (`style.css?v=3.1`); todo o resto da experiência nova vive em assets próprios — `page2.html` + `page2.js` + `i18n-page2.js` + `translations-page2.json` (215 chaves × pt/en/es, assets `?v=1.0`) + CSS inline específico, com `noindex` enquanto estiver em teste.
