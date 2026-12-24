@@ -2,7 +2,7 @@
  * i18n.js — Internationalisation module for jpolvora.github.io (v3.0)
  *
  * Supports: pt (default), en, es
- * Detection: localStorage → navigator.languages → 'pt'
+ * Detection: localStorage → Brazil timezone ('pt') → navigator.languages → 'pt'
  * Usage in HTML:  <span data-i18n="key">fallback</span>
  * Usage in JS:    window.t('key')   // returns translated string
  */
@@ -12,6 +12,29 @@ const DEFAULT_LANG    = 'pt';
 const STORAGE_KEY     = 'portfolio-lang';
 
 const LOCALE_MAP = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
+
+const BRAZIL_TIMEZONES = new Set([
+  'America/Sao_Paulo',
+  'America/Campo_Grande',
+  'America/Cuiaba',
+  'America/Manaus',
+  'America/Belem',
+  'America/Fortaleza',
+  'America/Recife',
+  'America/Bahia',
+  'America/Maceio',
+  'America/Araguaina',
+  'America/Santarem',
+  'America/Porto_Velho',
+  'America/Boa_Vista',
+  'America/Rio_Branco',
+  'America/Eirunepe',
+  'America/Noronha',
+  'Brazil/East',
+  'Brazil/West',
+  'Brazil/Acre',
+  'Brazil/DeNoronha'
+]);
 
 let currentLang   = DEFAULT_LANG;
 let translations  = {};
@@ -23,9 +46,20 @@ function normalizeLang(code) {
   return SUPPORTED_LANGS.includes(base) ? base : null;
 }
 
+function isBrazilTimezone() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return Boolean(tz && BRAZIL_TIMEZONES.has(tz));
+  } catch (e) {
+    return false;
+  }
+}
+
 function detectLanguage() {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
+
+  if (isBrazilTimezone()) return 'pt';
 
   const candidates = [
     ...(navigator.languages || []),

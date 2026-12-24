@@ -48,7 +48,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Sitemap & Robots.txt**: Arquivos `sitemap.xml` para indexação completa e `robots.txt` orientando mecanismos de busca.
 
 ### 7. Infraestrutura de Atualização Automatizada
-- **Cache-Busting v3.7**: Parâmetros de versão (`?v=3.7` em `i18n.js`/`translations.json`; `?v=3.2` em `style.css` — card de resumo do currículo na home; `?v=3.4` em `app.js`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
+- **Cache-Busting v3.8**: Parâmetros de versão (`?v=3.8` em `i18n.js` — detecção de idioma prioriza `pt` para fusos horários do Brasil; `?v=3.7` em `translations.json`; `?v=3.2` em `style.css`; `?v=3.4` em `app.js`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
 - **Deploy GitHub Pages**: Publicação automática a partir da branch `main` com arquivo `.nojekyll`.
 - **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF. A busca de pins (`fetchPinnedRepos`) usa aspas simples na query GraphQL para o shell não expandir `$login` — com aspas duplas a query falhava, retornava lista vazia e era mascarada por uma lista fixa de projetos; os pins agora vêm reais do perfil, na ordem exibida.
 - **Gerador de PDF Automatizado (`scripts/generate-pdf.js`)**: Script que utiliza Chrome/Edge headless para gerar `curriculo-jone-polvora.pdf` em alta resolução diretamente do HTML (`npm run generate-pdf`).
@@ -56,7 +56,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 ### 8. Internacionalização (i18n)
 - **Três idiomas completos**: Português (pt-BR, padrão), Inglês (en) e Espanhol (es).
 - **Seletor de idioma integrado na navbar**: Botões PT / EN / ES no canto superior direito, com estado ativo destacado.
-- **Detecção automática**: Prioriza preferência salva (`localStorage`), depois idiomas do navegador (`navigator.languages`), com fallback para pt.
+- **Detecção automática**: Prioriza preferência salva (`localStorage`), depois fuso horário do Brasil (default `pt` mesmo com navegador em inglês), depois idiomas do navegador (`navigator.languages`), com fallback para `pt`.
 - **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.7`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
 - **HTML estático & Conteúdo dinâmico**: Atributos `data-i18n="chave"` em todas as seções (Serviços, Trajetória, Stack, Contato, etc.) e re-renderização client-side no `app.js`.
 
