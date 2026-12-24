@@ -102,16 +102,12 @@
       "CI/CD",
       "GitOps",
       "Harness"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "7Focus Consultoria"
-    }
+    ]
   }
   </script>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="stylesheet" href="style.css?v=3.2">
 </head>
 <body class="page-home">
   <a class="skip" href="#main">Pular para o conteúdo principal</a>
@@ -540,135 +536,46 @@
       </div>
     </section>
 
-    <!-- Career Trajectory Timeline Section -->
+    <!-- Curriculum Summary Card Section (replaces nominal company timeline) -->
     <section class="sec sec-alt" id="experience">
       <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker">
-            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
-            <span data-i18n="experience.kicker">Trajetória</span>
-          </p>
-          <h2 data-i18n="experience.title">Experiência profissional</h2>
-          <p class="sec-sub" data-i18n="experience.subtitle">Da entrega freelance ao papel de arquiteto em times de produto.</p>
-        </header>
+        <article class="card cv-summary-card">
+          <div class="cv-summary-head">
+            <p class="kicker">
+              <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span data-i18n="experience.summary.kicker">Resumo do currículo</span>
+            </p>
+            <h2 data-i18n="experience.summary.title">Experiência por tipo de projeto, sem ruído</h2>
+            <p class="sec-sub cv-summary-lead" data-i18n="experience.summary.body">Engenheiro de software sênior com mais de 20 anos em TI e 15+ anos construindo produtos C#/.NET e React/Angular de ponta a ponta: arquitetura, implementação, CI/CD e produção no Azure. Especializado em modernização de sistemas em operação e engenharia agêntica verificável (spec-driven) com gates de evidência, revisão automatizada e human-in-the-loop.</p>
+          </div>
 
-        <ol class="timeline">
-          <li class="tl-item is-current">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <div class="tl-body card">
-              <p class="tl-period">
-                <span data-i18n="experience.e1.period">Fev 2026 até hoje</span>
-                <span class="tl-mode" data-i18n="experience.remote">Remoto</span>
-                <span class="chip chip-accent" data-i18n="experience.current">Atual</span>
-              </p>
-              <h3 data-i18n="experience.e1.role">Desenvolvedor de Software Sênior</h3>
-              <p class="tl-company" data-i18n="experience.e1.company">7Focus Consultoria</p>
-              <ul class="tl-points">
-                <li data-i18n="experience.e1.p1">Projetos para clientes do início ao fim: arquitetura, implementação e entrega com .NET 10, Angular e ABP Framework.</li>
-                <li data-i18n="experience.e1.p2">Abordagem AI-First, com agentes de IA integrados ao fluxo diário de desenvolvimento.</li>
-              </ul>
-              <div class="tags">
-                <span class="chip">.NET 10</span>
-                <span class="chip">Angular</span>
-                <span class="chip">ABP Framework</span>
-                <span class="chip">AI-First</span>
-              </div>
-            </div>
-          </li>
+          <ul class="cv-summary-stats">
+            <li><b>20+</b><span data-i18n="cv.stat.yearsIt">anos em TI</span></li>
+            <li><b>15+</b><span data-i18n="cv.stat.yearsSoftware">anos construindo software</span></li>
+            <li><b>3</b><span data-i18n="cv.stat.aiProjects">projetos AI-First entregues do zero, no prazo</span></li>
+            <li><b>~30%</b><span data-i18n="cv.stat.azureSavings">redução de custos no Azure em plataforma SaaS</span></li>
+          </ul>
 
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <div class="tl-body card">
-              <p class="tl-period">
-                <span data-i18n="experience.e2.period">Ago 2022 a Jan 2026</span>
-                <span class="tl-mode" data-i18n="experience.remote">Remoto</span>
-              </p>
-              <h3 data-i18n="experience.e2.role">Consultor e Arquiteto de Software</h3>
-              <p class="tl-company" data-i18n="experience.e2.company">Jone Polvora Consultoria em TI</p>
-              <ul class="tl-points">
-                <li data-i18n="experience.e2.p1">Soluções fullstack em C# / .NET Core e React para clientes de e-commerce e marketing digital, com Clean Architecture, DDD e CQRS.</li>
-                <li data-i18n="experience.e2.p2">Ferramentas próprias de Agentic Engineering para revisão automatizada de código e orquestração de tarefas via Cursor SDK.</li>
-                <li data-i18n="experience.e2.p3">Pipelines CI/CD com Azure DevOps, Docker e GitOps, além de liderança técnica e mentoria de desenvolvedores.</li>
-              </ul>
-              <div class="tags">
-                <span class="chip">C# / .NET Core</span>
-                <span class="chip">React</span>
-                <span class="chip">Clean Architecture</span>
-                <span class="chip">DDD</span>
-                <span class="chip">CQRS</span>
-                <span class="chip">Cursor SDK</span>
-              </div>
-            </div>
-          </li>
+          <div class="tags cv-summary-tags">
+            <span class="chip chip-accent" data-i18n="cv.pt1.title">Projetos AI-First do zero</span>
+            <span class="chip chip-accent" data-i18n="cv.pt2.title">Plataformas SaaS críticas de grande escala</span>
+            <span class="chip" data-i18n="cv.pt3.title">Consultoria e produtos sob medida</span>
+            <span class="chip" data-i18n="cv.pt4.title">SaaS global multi-lojas</span>
+            <span class="chip" data-i18n="cv.pt5.title">E-commerce, ingressos e pagamentos</span>
+            <span class="chip" data-i18n="cv.pt6.title">Desenvolvimento web sob medida</span>
+          </div>
 
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <div class="tl-body card">
-              <p class="tl-period">
-                <span data-i18n="experience.e3.period">Nov 2020 a Jul 2022</span>
-                <span class="tl-mode" data-i18n="experience.remote">Remoto</span>
-              </p>
-              <h3 data-i18n="experience.e3.role">Desenvolvedor Full Stack Sênior</h3>
-              <p class="tl-company" data-i18n="experience.e3.company">Kyte Tecnologia de Software</p>
-              <ul class="tl-points">
-                <li data-i18n="experience.e3.p1">Backend, DevOps, frontend e BI de um produto SaaS de alto impacto.</li>
-                <li data-i18n="experience.e3.p2">Arquitetura resiliente de microsserviços com API Gateway, cache Redis e RabbitMQ, sobre esteira CI/CD com Docker e Kubernetes (AKS) no Azure.</li>
-              </ul>
-              <div class="tags">
-                <span class="chip">Microservices</span>
-                <span class="chip">Redis</span>
-                <span class="chip">RabbitMQ</span>
-                <span class="chip">Kubernetes (AKS)</span>
-                <span class="chip">Azure</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <div class="tl-body card">
-              <p class="tl-period">
-                <span data-i18n="experience.e4.period">Jan 2018 a Out 2020</span>
-                <span class="tl-mode">Campo Grande, MS</span>
-              </p>
-              <h3 data-i18n="experience.e4.role">Desenvolvedor Full Stack</h3>
-              <p class="tl-company" data-i18n="experience.e4.company">Acesso Mais (Acesso+)</p>
-              <ul class="tl-points">
-                <li data-i18n="experience.e4.p1">Plataforma de e-commerce e venda de ingressos em PHP (Laravel, Ignite Framework).</li>
-                <li data-i18n="experience.e4.p2">Integração com gateways de pagamento e migração de sistema legado para arquitetura moderna.</li>
-              </ul>
-              <div class="tags">
-                <span class="chip">PHP</span>
-                <span class="chip">Laravel</span>
-                <span class="chip">Ignite Framework</span>
-                <span class="chip">Payment Gateways</span>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-item">
-            <div class="tl-dot" aria-hidden="true"></div>
-            <div class="tl-body card">
-              <p class="tl-period">
-                <span data-i18n="experience.e5.period">Jan 2009 a Jan 2018</span>
-                <span class="tl-mode">Campo Grande, MS</span>
-              </p>
-              <h3 data-i18n="experience.e5.role">Desenvolvedor Freelancer</h3>
-              <p class="tl-company" data-i18n="experience.e5.company">Freelancer</p>
-              <ul class="tl-points">
-                <li data-i18n="experience.e5.p1">Soluções customizadas em PHP, C#, .NET e JavaScript para clientes de vários segmentos, do projeto à entrega.</li>
-              </ul>
-              <div class="tags">
-                <span class="chip">PHP</span>
-                <span class="chip">C#</span>
-                <span class="chip">.NET</span>
-                <span class="chip">JavaScript</span>
-              </div>
-            </div>
-          </li>
-        </ol>
+          <div class="cv-summary-actions">
+            <a class="btn btn-primary" href="curriculo.html">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="experience.summary.cta">Ver experiência completa no currículo</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="btn.talkProject">Falar sobre um projeto</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1066,7 +973,7 @@
   </button>
 
   <!-- Frontend Logic & i18n scripts -->
-  <script src="i18n.js?v=3.6"></script>
+  <script src="i18n.js?v=3.7"></script>
   <script src="app.js?v=3.4"></script>
 </body>
 </html>

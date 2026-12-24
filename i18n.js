@@ -161,7 +161,7 @@ window.currentLang  = () => currentLang;
 // ─── Init ───────────────────────────────────────────────────
 async function initI18n() {
   try {
-    const resp = await fetch('translations.json?v=3.6');
+    const resp = await fetch('translations.json?v=3.7');
     if (resp.ok) translations = await resp.json();
   } catch (e) {
     console.warn('i18n: could not load translations.json', e);

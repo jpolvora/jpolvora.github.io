@@ -13,7 +13,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Tipografia Moderna**: Fontes `Outfit` (para títulos e destaque de autoridade) e `Plus Jakarta Sans` (para corpo e leitura fluida) via Google Fonts.
 - **Cards com Glassmorphism**: Bordas semitransparentes, sombras suaves e efeito de desfoque de fundo (`backdrop-filter`) para uma estética moderna de alta qualidade.
 - **Seção "Como eu ajudo" (`#services`)**: Grid de 4 pilares de consultoria e engenharia (Arquitetura de IA & Sistemas Agênticos, Software sob Medida .NET/React, Plataforma CI/CD/Cloud, Consultoria Técnica & Mentoria) com ícones lineares e bullet ticks.
-- **Linha do Tempo da Trajetória na Home (`#experience`)**: Timeline interativa detalhando histórico profissional (7Focus, Jone Polvora Consultoria, Kyte SaaS, Acesso+, Freelancer) com badges de tecnologias diretamente na página principal.
+- **Card de Resumo do Currículo na Home (`#experience`)**: substituiu a linha do tempo nominal por empresas por um card amplo de resumo (posicionamento, métricas reais, chips de tipos de projeto) com CTA direto para `curriculo.html` e remoção de `worksFor` no JSON-LD da página principal.
 - **Stack Técnica Categorizada (`#skills`)**: 8 blocos de especialidades arquiteturais (IA/Agentic, Backend, Frontend, Arquitetura, Bancos de Dados, DevOps/Cloud, Mensageria, Testes/Qualidade) mais módulo integrado de Formação e Certificações.
 - **Efeitos de Hover Dinâmicos**: Micro-animações e glows aplicados nos links de navegação, cards de projetos, botões de ação e tags.
 
@@ -48,7 +48,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Sitemap & Robots.txt**: Arquivos `sitemap.xml` para indexação completa e `robots.txt` orientando mecanismos de busca.
 
 ### 7. Infraestrutura de Atualização Automatizada
-- **Cache-Busting v3.6**: Parâmetros de versão (`?v=3.6` em `i18n.js`/`translations.json` — novo posicionamento do currículo público; `?v=3.4` em `app.js`; `?v=3.1` em `style.css`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
+- **Cache-Busting v3.7**: Parâmetros de versão (`?v=3.7` em `i18n.js`/`translations.json`; `?v=3.2` em `style.css` — card de resumo do currículo na home; `?v=3.4` em `app.js`) indexados aos scripts e estilos para evitar carregamento de visual quebrado por cache de navegador antigo.
 - **Deploy GitHub Pages**: Publicação automática a partir da branch `main` com arquivo `.nojekyll`.
 - **Script de Automação (`update.js`)**: Script integrado no Node (`npm run update` / `npm run sync`) que scaneia a conta do usuário via GitHub CLI, enriquece metadados, atualiza `projects.json`, sincroniza `sitemap.xml` e regenera o PDF. A busca de pins (`fetchPinnedRepos`) usa aspas simples na query GraphQL para o shell não expandir `$login` — com aspas duplas a query falhava, retornava lista vazia e era mascarada por uma lista fixa de projetos; os pins agora vêm reais do perfil, na ordem exibida.
 - **Gerador de PDF Automatizado (`scripts/generate-pdf.js`)**: Script que utiliza Chrome/Edge headless para gerar `curriculo-jone-polvora.pdf` em alta resolução diretamente do HTML (`npm run generate-pdf`).
@@ -57,7 +57,7 @@ Este documento lista e descreve todas as funcionalidades, otimizações e integr
 - **Três idiomas completos**: Português (pt-BR, padrão), Inglês (en) e Espanhol (es).
 - **Seletor de idioma integrado na navbar**: Botões PT / EN / ES no canto superior direito, com estado ativo destacado.
 - **Detecção automática**: Prioriza preferência salva (`localStorage`), depois idiomas do navegador (`navigator.languages`), com fallback para pt.
-- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.6`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
+- **Arquitetura Reativa**: `i18n.js` carrega `translations.json?v=3.7`, expõe `window.t()` e dispara eventos `i18n:ready` / `i18n:changed`.
 - **HTML estático & Conteúdo dinâmico**: Atributos `data-i18n="chave"` em todas as seções (Serviços, Trajetória, Stack, Contato, etc.) e re-renderização client-side no `app.js`.
 
 ### 9. Página Dedicada de Currículo (`curriculo.html`) — versão pública/aberta estilo LinkedIn

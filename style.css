@@ -1280,6 +1280,83 @@ button, input, select, textarea {
   margin-top: 0.15rem;
 }
 
+/* ─── Curriculum Summary Card (#experience on Home) ─── */
+.cv-summary-card {
+  padding: 2.75rem 2.5rem;
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.cv-summary-head h2 {
+  font-family: var(--font-title);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0.45rem 0 0.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cv-summary-lead {
+  max-width: 72ch;
+  margin: 0;
+}
+
+.cv-summary-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  margin: 0;
+}
+
+.cv-summary-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cv-summary-stats b {
+  font-family: var(--font-title);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--accent-light);
+  line-height: 1.1;
+}
+
+.cv-summary-stats span {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.cv-summary-tags {
+  gap: 0.55rem;
+}
+
+.cv-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .cv-summary-card {
+    padding: 1.75rem 1.35rem;
+  }
+
+  .cv-summary-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 /* ─── High-Converting Contact Section ─── */
 .cta-sec {
   padding-bottom: 6rem;
